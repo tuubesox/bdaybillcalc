@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Random Entertainment Chooser</title>
+
+    <style type="text/css">
+      * {
+          color: black;
+          font-family: arial;
+          font-size: 100%;
+      }
+      #header {
+          text-align: center;
+          background-color: #b80000;
+          line-height: 1.0;
+          padding: 30px;
+          margin: -10px;
+      }
+      h1 {
+          color: white;
+          text-align: left;
+          background-color: #b80000;
+          line-height: 1.0;
+      }
+      #h1-greater {
+          font-size: 180%;
+      }
+      #h1-lesser {
+          color: white;
+          font-size: 50%;
+      }
+      h2 {
+          color: #b80000;
+          font-size: 120%;
+          text-align: center;
+          text-decoration: underline;
+      }
+      p {
+          font-size: 100%;
+      }
+      .cb {
+          font-size: 100%;
+      }
+      .cbx {
+          font-size: 125%;
+          width:  5em;
+          height: 1.5em;
+      }
+      #p01 {
+          font-size: 24pt;
+          color: fuchsia;
+      }
+      #cent {
+          text-align: center;
+      }
+      .pb {
+          color: black;
+          font-size: 100%;
+          font-weight: bold;
+      }
+    </style>
+
+</head>
+
+<!-- BODY Starts Here -->
+
+<body>
+
+<div id="header" style="vertical-align: text-top">
+    <table style="width:50%" align="center">
+        <tr>
+            <td>
+                <!-- I used an image converter at:  https://onlineimagetools.com/convert-image-to-base64  -->
+                <!-- <img src="https://s0.wp.com/wp-content/themes/pub/notesil/i/logo.gif" style="vertical-align:top" alt="icon" class="blog-icon" />  -->
+                <img src="data:image/gif;base64,R0lGODlhMgAyAHAAACwAAAAAMgAyAIH///8AAADDw8MAAAACoISPqcvtD6OctM6As9bW7p91FQiKFPmZF8qpEdu6DxzKMx3YN607eN5j/IJCHHExPCaSyqZCAI1KpYAh8zDNRqvGq0Gr5fK8AHBWDEOznmaq1Zhou7twhHz75sXvAjXKT8J2B1hCxteXl7Y3mLi2KEeYYsgXuVEZg0XZ+OfUeUB2BEokGkTaY6qDaqMqw+riqgJrIitC22HrUee5y9vbUQAAOw==" style="vertical-align:top" alt="icon" class="blog-icon" />
+            </td>
+            <td>
+                <h1 id="h1-greater">Birthday Bill Calculator<br>
+                <span id="h1-lesser">Fairly divide a bill when you are celebrating several birthdays</span></h1>
+            </td>
+        </tr>
+    </table>
+</div><!--  #header -->
+
+<h2 class="entry-title">Enter the first three values,&nbsp;then click Update</h2>
+</div>
+
+<div id="container" style="padding-left:25%">
+
+<!-- **************************************************************************
+               ***  HERE IS WHERE IT GETS INTERESTING  ***
+     ************************************************************************** -->
+
+<p class="cent">Enter the first three values then click UPDATE</p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+
+<!-- Random Number Section  -->
+<form action="/action_page.php">
+  <p>
+    <label for="People"  class="cb">   # People:</label>
+    <input type="number" class="cbx" id="People" name="People" value=7>
+    <label for="Bdays"   class="cb"># Birthdays:</label>
+    <input type="number" class="cbx" id="Bdays"  name="Bdays"  value=2><br><br>
+    <label for="Bill"    class="cb"> Bill Total:</label>
+    <input type="number" class="cbx" id="Bill"   name="Bill"   value=100.00>
+  </p>
+</form>
+
+
+<p></p>
+<p> Birthday People Pay:&emsp;    <a id="BdayAmount" style="color:red;"> none </a> </p>
+<p> Non-Bday People Pay:&emsp;    <a id="NormAmount" style="color:red;"> none </a> </p>
+
+<button class="btn btn-success cb"
+  onclick='myPeople = document.getElementById("People").value;
+           myBdays  = document.getElementById("Bdays").value;
+           myBill   = document.getElementById("Bill").value;
+           my_NormAmount = myBill / (myPeople - 1);
+           my_BdayAmount = my_NormAmount * (myBdays-1)/myBdays;
+           document.getElementById("BdayAmount").innerHTML = "$" + my_BdayAmount.toFixed(2);
+           document.getElementById("NormAmount").innerHTML = "$" + my_NormAmount.toFixed(2);'>
+  Update
+</button>
+
+
+
+<p></p>
+<p></p>
+<p>Good Luck!</p>
+
+</div><!-- container -->
+</body>
+</html>
